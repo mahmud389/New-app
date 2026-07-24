@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; script-src 'self'">
+  <title>Aircimpco IDE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div id="title-bar">
+    <div class="title-bar-drag">
+      <img class="title-bar-icon" src="../resources/icons/aircimpco-icon.png" alt="" onerror="this.style.display='none'">
+      <span class="title-bar-text">Aircimpco IDE</span>
+    </div>
+  </div>
+
+  <!-- Activity Bar (left sidebar) -->
+  <div id="activity-bar">
+    <button class="activity-btn active" title="Explorer" data-panel="explorer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+    <button class="activity-btn" title="Search" data-panel="search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <button class="activity-btn" title="Extensions" data-panel="extensions">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+      </svg>
+    </button>
+    <div class="activity-spacer"></div>
+    <button class="activity-btn" title="Settings" data-panel="settings">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <span>EXPLORER</span>
+      <button class="sidebar-action">...</button>
+    </div>
+    <div class="sidebar-content">
+      <div class="sidebar-section">
+        <div class="sidebar-folder open">▶ AIRCIMPCO-IDE</div>
+        <div class="sidebar-folder-children">
+          <div class="sidebar-file" data-file="src">📁 src</div>
+          <div class="sidebar-file" data-file="resources">📁 resources</div>
+          <div class="sidebar-file" data-file="package.json">📄 package.json</div>
+          <div class="sidebar-file" data-file="tsconfig.json">📄 tsconfig.json</div>
+          <div class="sidebar-file" data-file="README.md">📄 README.md</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor Area -->
+  <div id="editor-area">
+    <!-- Tabs -->
+    <div id="tab-bar">
+      <div class="tab active">
+        <span class="tab-label">welcome.aircimpco</span>
+        <button class="tab-close">×</button>
+      </div>
+    </div>
+    <!-- Welcome Page -->
+    <div id="editor-content">
+      <div class="welcome-page">
+        <div class="welcome-logo-section">
+          <img class="welcome-logo" src="../resources/logo.png" alt="Aircimpco" onerror="this.style.display='none'">
+          <div class="welcome-brand">
+            <h1 class="welcome-title">Aircimpco IDE</h1>
+            <p class="welcome-subtitle">Aircimpco Organizations</p>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <div class="welcome-card" id="btn-new-file">
+            <span class="welcome-card-icon">📄</span>
+            <span>New File</span>
+          </div>
+          <div class="welcome-card" id="btn-open-folder">
+            <span class="welcome-card-icon">📂</span>
+            <span>Open Folder</span>
+          </div>
+          <div class="welcome-card" id="btn-clone-repo">
+            <span class="welcome-card-icon">⬇</span>
+            <span>Clone Repository</span>
+          </div>
+        </div>
+
+        <div class="welcome-info">
+          <p>Aircimpco IDE <span id="version-display">v1.0.0</span></p>
+          <p class="welcome-copyright">Copyright © 2024 Aircimpco Organizations</p>
+          <a href="https://aircimpco.com" class="welcome-link">aircimpco.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="status-bar">
+    <div class="status-left">
+      <span class="status-item">main</span>
+      <span class="status-item">🔵</span>
+      <span class="status-item">0 problems</span>
+    </div>
+    <div class="status-right">
+      <span class="status-item">TypeScript</span>
+      <span class="status-item">UTF-8</span>
+      <span class="status-item">Ln 1, Col 1</span>
+      <span class="status-item">Spaces: 2</span>
+      <span id="feedback-btn" class="status-item clickable">Feedback</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

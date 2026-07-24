@@ -1,0 +1,93 @@
+{
+  "name": "aircimpco-ide",
+  "version": "1.0.0",
+  "description": "Aircimpco Organizations IDE — A powerful, customizable code editor for modern development teams",
+  "author": {
+    "name": "Aircimpco Organizations",
+    "email": "dev@aircimpco.com",
+    "url": "https://aircimpco.com"
+  },
+  "homepage": "https://aircimpco.com/ide",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aircimpco/aircimpco-ide"
+  },
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "npm run compile && npm run copy-resources",
+    "compile": "tsc -p tsconfig.json",
+    "copy-resources": "node scripts/copy-resources.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:nsis": "npm run build && electron-builder --win nsis",
+    "dist:manual": "npm run build && node scripts/build-dist.js",
+    "clean": "rimraf dist out release",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.aircimpco.ide",
+    "productName": "Aircimpco IDE",
+    "copyright": "Copyright © 2024 Aircimpco Organizations. All rights reserved.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources",
+      "app": "."
+    },
+    "files": [
+      "dist/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/icons/aircimpco-icon.ico",
+      "publisherName": "Aircimpco Organizations",
+      "certificateSubjectName": "Aircimpco Organizations",
+      "legalTrademarks": "Aircimpco and Aircimpco IDE are trademarks of Aircimpco Organizations."
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "resources/icons/aircimpco-icon.ico",
+      "uninstallerIcon": "resources/icons/aircimpco-icon.ico",
+      "installerHeaderIcon": "resources/icons/aircimpco-icon.ico",
+      "license": "LICENSE.txt",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aircimpco IDE",
+      "include": "build/installer.nsh",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "unicode": true,
+      "menuCategory": "Aircimpco"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}"
+    },
+    "extraMetadata": {
+      "name": "aircimpco-ide",
+      "main": "dist/main/main.js"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.7",
+    "electron-store": "^8.1.0"
+  }
+}
